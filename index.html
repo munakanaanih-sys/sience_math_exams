@@ -952,6 +952,7 @@ let currentMode = 'build';
 let uiLang = 'ar';
 let subject = 'physics';
 let examLang = 'ar';
+let examLangTouched = false;
 let toolType = 'exam';
 let structure = 'std';
 let lowPct = 60;        // % of points for lower-order skills (suggested 60)
@@ -1394,9 +1395,9 @@ const TOOL_NAMES = { quiz: 'اختبار قصير', task: 'مهمة', worksheet:
 const TOOL_ACC = { quiz: 'اختبارًا قصيرًا', task: 'مهمة تقييمية', worksheet: 'ورقة عمل', exam: 'امتحانًا' };
 const SUBJ_DEF = { physics: 'الفيزياء', chemistry: 'الكيمياء', biology: 'الأحياء', general: 'العلوم العامة', math: 'الرياضيات' };
 const LANG_SPEC = {
-  ar: { name: 'العربية', fmt: 'الصفحة من اليمين إلى اليسار (RTL)، خط Arial، حجم 14.' },
-  he: { name: 'العبرية', fmt: 'اكتب نص الأداة والمفتاح باللغة العبرية. الصفحة من اليمين إلى اليسار (RTL)، خط David أو Arial، حجم 14.' },
-  en: { name: 'الإنجليزية', fmt: 'اكتب نص الأداة والمفتاح باللغة الإنجليزية. الصفحة من اليسار إلى اليمين (LTR)، خط Arial، حجم 12.' },
+  ar: { name: 'العربية', rule: 'قاعدة اللغة: كل ما يظهر في الملفين يُكتب بالعربية فقط، بما في ذلك الترويسة وأسماء الحقول واسم المادة والصف والتعليمات وأسماء الأقسام وأنواع الأسئلة وعبارة النهاية. إذا كتب المعلم المواضيع أو النصوص بلغة أخرى، ترجم ما يظهر للطالب. الاستثناء الوحيد: نص أو مصطلح مطلوب بلغته الأصلية عمدًا.', fmt: 'الصفحة من اليمين إلى اليسار (RTL)، خط Arial، حجم 14.' },
+  he: { name: 'العبرية', rule: 'قاعدة اللغة: هذا الأمر مكتوب بالعربية لكن الأداة عبرية. كل ما يظهر في الملفين يُكتب بالعبرية فقط: الترويسة، أسماء الحقول (שם, כיתה, ציון...)، اسم المادة والصف بالعبرية (مثلًا כיתה ח\'، מדעים)، التعليمات، أسماء الأقسام وأنواع الأسئلة، عبارة النهاية (مثلًا "בהצלחה!")، ومفتاح الإجابات. كل عبارة مقتبسة بالعربية في هذا الأمر هي وصف لما يجب كتابته، فترجمها ولا تنسخها. إذا كتب المعلم المواضيع أو الملاحظات بالعربية، ترجم ما يظهر للطالب. لا تترك أي كلمة عربية في الملفين.', fmt: 'اكتب نص الأداة والمفتاح باللغة العبرية. الصفحة من اليمين إلى اليسار (RTL)، خط David أو Arial، حجم 14.' },
+  en: { name: 'الإنجليزية', rule: 'قاعدة اللغة: هذا الأمر مكتوب بالعربية لكن الأداة إنجليزية. كل ما يظهر في الملفين يُكتب بالإنجليزية فقط: الترويسة، أسماء الحقول (Name, Class, Score...)، اسم المادة والصف بالإنجليزية (مثلًا Grade 8، Science)، التعليمات، أسماء الأقسام وأنواع الأسئلة، عبارة النهاية (مثلًا "Good luck!")، ومفتاح الإجابات. كل عبارة مقتبسة بالعربية في هذا الأمر هي وصف لما يجب كتابته، فترجمها ولا تنسخها. إذا كتب المعلم المواضيع أو الملاحظات بلغة أخرى، ترجم ما يظهر للطالب. لا تترك أي كلمة عربية أو عبرية في الملفين.', fmt: 'اكتب نص الأداة والمفتاح باللغة الإنجليزية. الصفحة من اليسار إلى اليمين (LTR)، خط Arial، حجم 12.' },
 };
 
 // ══════════════════════════════════════════
@@ -1404,6 +1405,7 @@ const LANG_SPEC = {
 // ══════════════════════════════════════════
 function setUILang(lang, btn) {
   uiLang = lang;
+  if (!examLangTouched && document.getElementById('xlang-' + lang)) setExamLang(lang, true);
   document.querySelectorAll('.lang-btn').forEach((b) => b.classList.toggle('active', b === btn || (!btn && b.getAttribute('onclick').includes("'" + lang + "'"))));
   const ltr = lang === 'en';
   document.body.classList.toggle('ltr', ltr);
@@ -1486,8 +1488,9 @@ function setSubject(k) {
   renderAll();
   if ((k === 'biology') && !document.querySelector('#sci-texts-container > div')) addSciText();
 }
-function setExamLang(l) {
+function setExamLang(l, auto) {
   examLang = l;
+  if (!auto) examLangTouched = true;
   ['ar', 'he', 'en'].forEach((x) => document.getElementById('xlang-' + x).classList.toggle('active', x === l));
 }
 function setToolType(type) {
@@ -1832,6 +1835,7 @@ function generateBuild() {
   if (gv('exam-title')) out.push(`- عنوان الأداة: ${gv('exam-title')}`);
   out.push(`- المدة: ${gv('duration')} دقيقة        - العلامة الكلية: ${total}`);
   out.push(`- لغة الأداة: ${L.name}`);
+  out.push('- ' + L.rule);
 
   out.push('\n## المواضيع المطلوبة بالضبط');
   out.push(numbered(topics));
