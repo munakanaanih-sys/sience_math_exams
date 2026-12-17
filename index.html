@@ -1236,7 +1236,7 @@ const ATTACH = [
     p: 'ورقة عمل أو تجربة من الصف' },
   { id: 'hdr',   on: true,  l: ['صورة ترويسة المدرسة', 'תמונת כותרת בית הספר', 'School letterhead image'],
     p: 'صورة ترويسة المدرسة: تُوضع كما هي في أعلى الأداة والمفتاح' },
-  { id: 'logo', on: true, l: ['شعار منصة ومضات ذكية (زر التنزيل أعلاه)', 'לוגו פלטפורמת ומדאת ד\'כיה (כפתור ההורדה למעלה)', 'Wamadat platform logo (download button above)'],
+  { id: 'logo', on: true, l: ['شعار منصة ومضات ذكية (زر التنزيل أعلاه)', 'לוגו פלטפורמת הבזקים חכמים (כפתור ההורדה למעלה)', 'Wamadat platform logo (download button above)'],
     p: 'شعار منصة ومضات ذكية (ملف صورة): للعلامة المائية في ملف المعلم وللسطر في أسفل الصفحة الأولى من ورقة الطالب' },
 ];
 
@@ -1297,7 +1297,7 @@ const COMP = [
   { id: 'noreveal', on: true, l: ['لا يكشف سؤال إجابة سؤال آخر', 'שאלה לא חושפת תשובה של אחרת', 'No question reveals another'] },
   { id: 'modelB', l: ['نموذج ب مكافئ', 'נוסח ב\' מקביל', 'Equivalent version B'] },
   { id: 'answerSheet', l: ['ورقة إجابة منفصلة للجزء الموضوعي', 'דף תשובות נפרד', 'Separate answer sheet'] },
-  { id: 'brand', on: true, l: ['سطر «أُعدّ بمساعدة منصة ومضات ذكية» أسفل الصفحة الأولى للطالب', 'שורת «ומדאת ד\'כיה» בתחתית העמוד הראשון של התלמיד', '"Prepared with Wamadat" line at the bottom of the student\'s first page'] },
+  { id: 'brand', on: true, l: ['سطر «أُعدّ بمساعدة منصة ومضات ذكية» أسفل الصفحة الأولى للطالب', 'שורת «הבזקים חכמים» בתחתית העמוד הראשון של התלמיד', '"Prepared with Wamadat" line at the bottom of the student\'s first page'] },
 ];
 
 const IMPROVE = [
@@ -2011,7 +2011,7 @@ var r=n>=MIN?Math.floor(n/10)*10:n,el=document.createElement("div");el.id="wm-vi
 el.style.cssText="background:#12324a;color:#fff;text-align:center;padding:7px 12px;font-weight:600;font-size:15px;line-height:1.4;font-family:inherit;position:relative;z-index:50";
 function t(){var l=(document.documentElement.lang||"ar").slice(0,2),f=r.toLocaleString("en-US"),m=n>=MIN,b="<b style='color:#f2a541'>"+f+"</b>";
 el.dir=l=="en"?"ltr":"rtl";
-el.innerHTML="✨ "+(l=="he"?(m?"יותר מ־":"")+b+" כניסות לפלטפורמות ברקים חכמים":l=="en"?(m?"Over ":"")+b+" visits to Smart Sparks platforms":(m?"أكثر من ":"")+b+" زيارة لمنصات ومضات ذكية");}
+el.innerHTML="✨ "+(l=="he"?(m?"יותר מ־":"")+b+" כניסות לפלטפורמות הבזקים חכמים":l=="en"?(m?"Over ":"")+b+" visits to Smart Sparks platforms":(m?"أكثر من ":"")+b+" زيارة لمنصات ومضات ذكية");}
 t();document.body.insertBefore(el,document.body.firstChild);
 new MutationObserver(t).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
 }).catch(function(){});})();</script>
